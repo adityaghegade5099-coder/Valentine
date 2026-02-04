@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 18px;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+      width: 320px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      margin-bottom: 25px;
+    }
+
+    button {
+      padding: 12px 28px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    #yes {
+      background-color: #ff4d6d;
+      color: white;
+      margin-right: 10px;
+    }
+
+    #no {
+      background-color: #ccc;
+      position: absolute;
+      left: 170px;
+      top: 160px;
+    }
+
+    #message {
+      margin-top: 20px;
+      font-size: 20px;
+      color: #ff4d6d;
+      display: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 🎶 Romantic Background Music -->
+  <audio autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+    <h1>Will you be my Valentine? 💘</h1>
+
+    <button id="yes">Yes 💖</button>
+    <button id="no">No 😢</button>
+
+    <div id="message">Yayyy! 💕 I knew it 😍</div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const message = document.getElementById("message");
+    const card = document.querySelector(".card");
+
+    let scale = 1; // size of NO button
+
+    function moveAndShrink() {
+      // Shrink button
+      scale -= 0.1;
+      if (scale < 0.3) scale = 0.3; // minimum size
+      noBtn.style.transform = `scale(${scale})`;
+
+      // Move randomly
+      const maxX = card.clientWidth - noBtn.offsetWidth;
+      const maxY = card.clientHeight - noBtn.offsetHeight;
+
+      const randomX = Math.random() * maxX;
+      const randomY = Math.random() * maxY;
+
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+    }
+
+    // Desktop
+    noBtn.addEventListener("mouseover", moveAndShrink);
+
+    // Mobile
+    noBtn.addEventListener("touchstart", moveAndShrink);
+
+    yesBtn.addEventListener("click", () => {
+      message.style.display = "block";
+    });
+  </script>
+
+</body>
+</html>
